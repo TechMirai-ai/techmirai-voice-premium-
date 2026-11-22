@@ -14,6 +14,52 @@ import path from 'node:path';
 
 const ID = 'techmirai-ai';
 
+/**
+ * The FAQ markdown headings (`### V1 …` – `### L3 …`) are the human numbering; the yaml ids are the
+ * readable slugs the call-topic classifier and the staff dashboard show. This is the one place that
+ * ties them together, so a heading and its id can never drift apart silently.
+ */
+const FAQ_ID_BY_HEADING: Readonly<Record<string, string>> = {
+  v1: 'what-is-techmirai-ai',
+  v2: 'what-it-can-do-on-a-call',
+  v3: 'who-it-is-for',
+  v4: 'vs-phone-menu',
+  v5: 'demo',
+  v6: 'current-limitations',
+  v7: 'after-hours-and-peak-times',
+  v8: 'supported-languages',
+  v9: 'when-it-cannot-answer',
+  v10: 'transfer-to-human-agent',
+  v11: 'reseller-own-brand',
+  v12: 'messages-and-callbacks',
+  v13: 'after-call-visibility',
+  v14: 'made-up-answers',
+  v15: 'call-data-safety',
+  v16: 'call-recording',
+  v17: 'urgent-and-emergency-calls',
+  v18: 'control-what-it-says',
+  v19: 'how-a-pilot-works',
+  v20: 'what-we-need-to-start',
+  v21: 'phone-number-connection',
+  v22: 'pricing',
+  v23: 'use-outside-call-centres',
+  v24: 'crm-and-booking-integration',
+  w1: 'offerings-besides-voice-agent',
+  w2: 'one-week-website',
+  w3: 'ecosystem-website',
+  w4: 'editing-the-website',
+  w5: 'which-option-to-choose',
+  w6: 'online-shops',
+  c1: 'who-is-techmirai-ai',
+  c2: 'customers-and-case-studies',
+  c3: 'contact-and-book-demo',
+  c4: 'english-or-japanese',
+  l1: 'am-i-speaking-to-an-ai',
+  l2: 'transfer-me-to-a-person',
+  l3: 'when-staff-will-contact-me',
+};
+const TOPIC_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
+
 function expectConfigError(fn: () => unknown, pattern: RegExp): void {
   const { issues } = captureIssues(fn);
   expect(issues.map((issue) => `${issue.path}: ${issue.message}`).join('\n')).toMatch(pattern);
@@ -71,10 +117,17 @@ describe('clients/techmirai-ai/client.yaml', () => {
       path.join(REAL_CLIENTS_DIR, '..', 'techmirai-ai-FAQ-v2.1.md'),
       'utf8',
     );
-    const entries = [...markdown.matchAll(/^### (\w+) /gm)].map((m) => m[1]!.toLowerCase());
-    expect(config.faq.map((entry) => entry.id)).toEqual(entries);
+    const headings = [...markdown.matchAll(/^### (\w+) /gm)].map((m) => m[1]!.toLowerCase());
+    // Every heading has a mapped id, and the yaml holds exactly those ids, in the same order.
+    expect(headings.filter((heading) => !(heading in FAQ_ID_BY_HEADING))).toEqual([]);
+    expect(config.faq.map((entry) => entry.id)).toEqual(
+      headings.map((heading) => FAQ_ID_BY_HEADING[heading]),
+    );
     for (const entry of config.faq) {
-      const id = entry.id.toUpperCase();
+      const heading = Object.keys(FAQ_ID_BY_HEADING).find(
+        (key) => FAQ_ID_BY_HEADING[key] === entry.id,
+      )!;
+      const id = heading.toUpperCase();
       const block = markdown.split(new RegExp(`^### ${id} `, 'm'))[1]!.split(/^### /m)[0]!;
       for (const language of ['en', 'ja'] as const) {
         expect(block).toContain(`- ${language.toUpperCase()} answer: ${entry.answer[language]}`);
@@ -101,15 +154,28 @@ describe('clients/techmirai-ai/client.yaml', () => {
   });
 
   test('L3 says staff contact the caller only IF a request is left (FAQ v2.1)', () => {
-    const l3 = config.faq.find((e) => e.id === 'l3');
+    const l3 = config.faq.find((e) => e.id === FAQ_ID_BY_HEADING.l3);
     expect(l3?.answer.en?.startsWith('If you leave a request')).toBe(true);
     expect(l3?.answer.ja?.startsWith('ご依頼をお預かりした場合は')).toBe(true);
   });
 
   test('L2 and L3 say weekdays', () => {
     const answer = (id: string) => config.faq.find((e) => e.id === id)?.answer.en ?? '';
-    expect(answer('l2')).toContain('weekdays between 9 a.m. and 6 p.m. Japan time');
-    expect(answer('l3')).toContain('weekdays between 9 a.m. and 6 p.m. Japan time');
+    expect(answer(FAQ_ID_BY_HEADING.l2!)).toContain(
+      'weekdays between 9 a.m. and 6 p.m. Japan time',
+    );
+    expect(answer(FAQ_ID_BY_HEADING.l3!)).toContain(
+      'weekdays between 9 a.m. and 6 p.m. Japan time',
+    );
+  });
+
+  test('every FAQ id is a unique call-topic slug that is not a reserved topic', () => {
+    const ids = config.faq.map((entry) => entry.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) {
+      expect(id).toMatch(TOPIC_ID_PATTERN);
+      expect(['other', 'unresolved']).not.toContain(id);
+    }
   });
 });
 

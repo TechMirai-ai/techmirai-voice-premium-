@@ -357,7 +357,7 @@ notifications:
 # FAQ v2.1 (techmirai-ai-FAQ-v2.1.md), converted mechanically, nothing reworded. The Japanese has not had a
 # native-speaker review yet. Tags are search hints added by the conversion.
 faq:
-  - id: v1
+  - id: what-is-techmirai-ai
     tags: ["product", "what is", "overview"]
     question:
       en: "What is TechMirai AI?"
@@ -366,7 +366,7 @@ faq:
       en: "TechMirai AI is an AI phone agent that answers your calls in natural Japanese or English. It handles common questions, takes callback requests and forwards calls to your staff. It is built for call centres and businesses that get more calls than people can answer."
       ja: "TechMirai AI受付は、自然な日本語または英語で電話対応を行うAI電話エージェントです。よくある質問への回答、折り返し連絡の受付、スタッフへの転送を行います。コールセンターや、人員体制を超える多数の電話を受ける企業向けに構築されています。"
 
-  - id: v2
+  - id: what-it-can-do-on-a-call
     tags: ["capabilities", "features", "what can it do"]
     question:
       en: "What can it do on a call?"
@@ -375,7 +375,7 @@ faq:
       en: "It greets the caller, answers from your approved information, and takes a message or callback request when it cannot help. It can forward the call to a person during your staff hours. Every call is logged with a status and a short summary."
       ja: "発信者への挨拶、承認された情報に基づく回答、対応できない場合のメッセージや折り返し希望の受付を行います。スタッフの勤務時間内であれば、担当者への転送も可能です。すべての通話はステータスと簡単な要約とともに記録されます。"
 
-  - id: v3
+  - id: who-it-is-for
     tags: ["customers", "who is it for", "call centre"]
     question:
       en: "Who is it for?"
@@ -384,7 +384,7 @@ faq:
       en: "Small and mid-size call centres, BPOs and call-heavy businesses such as utilities and chain stores. They have repeat questions, evening peaks and night calls that are costly to staff. Call centres can also offer it to their own clients under their own brand."
       ja: "中小規模のコールセンター、BPO、そしてユーティリティ（公共インフラ）やチェーン店など、電話対応の多い企業向けです。繰り返しの質問、夕方のピーク、夜間の電話など、人員を配置するとコストのかかる電話を抱えている企業に適しています。コールセンターが自社ブランドとしてクライアントに提供することも可能です。"
 
-  - id: v4
+  - id: vs-phone-menu
     tags: ["ivr", "phone menu", "difference"]
     question:
       en: "How is it different from a phone menu?"
@@ -393,7 +393,7 @@ faq:
       en: "A phone menu makes callers press numbers. TechMirai AI lets them speak in their own words and answers from your approved information. When it cannot help, it takes a callback request or forwards the call, so callers are not stuck in a menu."
       ja: "従来の電話メニューでは発信者に番号入力が求められますが、TechMirai AI受付では発信者が自分の言葉で話すことができ、承認された情報から回答します。対応できない場合は折り返しの受付や転送を行うため、発信者がメニュー内で立ち往生することがありません。"
 
-  - id: v5
+  - id: demo
     tags: ["demo", "live demo", "trial"]
     question:
       en: "Can I see or hear a demo?"
@@ -402,7 +402,7 @@ faq:
       en: "Yes. You are hearing a live demo right now, with the same kind of voice agent we build for businesses. We also run live demos on request using a sample business, so you can hear how it speaks and see what staff get afterwards. If you would like a short demo tailored to your own call types, I can take your name and our staff will contact you to arrange it."
       ja: "はい。今まさに、お客様向けにご提供している音声エージェントと同じ種類のライブデモをお聞きいただいています。ご要望に応じて、サンプル企業を用いたライブデモも実施しており、実際の音声や、対応後にスタッフが受け取る内容をご確認いただけます。お客様の通話タイプに合わせた短いデモをご希望でしたら、お名前をお伺いし、担当者からご連絡して日程を調整いたします。"
 
-  - id: v6
+  - id: current-limitations
     tags: ["limits", "limitations", "cannot do"]
     question:
       en: "What can't it do today?"
@@ -411,7 +411,7 @@ faq:
       en: "Today it speaks Japanese and English, forwards calls but does not yet include a hand-over summary for staff, and is not an emergency service. Deeper links to CRM and booking systems are scoped per project. We would rather tell you the limits now than surprise you in a pilot."
       ja: "現時点では、対応言語は日本語と英語です。通話の転送は可能ですが、担当者向けの引き継ぎ要約はまだ付きません。また、緊急サービスではありません。CRMや予約システムとの高度な連携は、プロジェクトごとに範囲を決めます。パイロット中に驚かせるよりも、事前に制限事項をお伝えしたいと考えています。"
 
-  - id: v7
+  - id: after-hours-and-peak-times
     tags: ["after hours", "peak", "24 hours", "availability"]
     question:
       en: "Can it answer after hours and at peak times?"
@@ -420,7 +420,7 @@ faq:
       en: "Yes. It is built to answer at any hour, including nights, weekends and rush-hour peaks, so callers are not left in a queue or at voicemail. How many calls it can take at the same time is agreed per project."
       ja: "はい。夜間、週末、ラッシュ時のピークを含め、いつでも対応できるように設計されているため、発信者がキュー（待ち行列）や留守番電話のまま放置されることはありません。同時通話可能な件数はプロジェクトごとに合意の上決定します。"
 
-  - id: v8
+  - id: supported-languages
     tags: ["languages", "japanese", "english"]
     question:
       en: "Which languages does it speak?"
@@ -429,7 +429,7 @@ faq:
       en: "Japanese and English today. A caller speaks Japanese by default or asks for English at the start of the call. More languages are planned, and the system is designed so adding one does not mean rebuilding it."
       ja: "現在は日本語と英語に対応しています。デフォルトで日本語に対応し、通話開始時に英語をリクエストすることも可能です。今後さらに言語を追加予定であり、言語追加のためにシステムを再構築する必要がない設計になっています。"
 
-  - id: v9
+  - id: when-it-cannot-answer
     tags: ["cannot answer", "escalation", "fallback"]
     question:
       en: "What happens when it can't answer?"
@@ -438,7 +438,7 @@ faq:
       en: "It does not guess. It tells the caller it will pass the request to staff, takes their name, confirms the number to call back on, and saves a callback request for your team. If the caller asks for a person, it forwards the call during staff hours."
       ja: "推測で回答することはありません。スタッフにリクエストを伝える旨を発信者に伝え、お名前と折り返し先のお電話番号を確認して、チーム向けの折り返しリクエストを保存します。発信者が担当者を希望した場合は、スタッフの勤務時間内であれば通話を転送します。"
 
-  - id: v10
+  - id: transfer-to-human-agent
     tags: ["transfer", "human", "forwarding"]
     question:
       en: "Can it transfer to a human agent?"
@@ -447,7 +447,7 @@ faq:
       en: "Yes. It can forward the call to a team you choose, during the hours you set. A hand-over summary is not included yet, so the agent may need to ask the caller to repeat the details. On this phone line, call forwarding is switched off, so I cannot connect you to a person now, but I can take your name and our staff will contact you."
       ja: "はい。指定したチームへ、設定した時間内に通話を転送できます。引き継ぎ用の要約機能はまだ含まれていないため、担当者から発信者に詳細を再度お伺いする場合があります。なお、この電話回線では通話転送を無効にしているため、今すぐ担当者におつなぎすることはできませんが、お名前をお伺いして、担当者からご連絡いたします。"
 
-  - id: v11
+  - id: reseller-own-brand
     tags: ["reseller", "partner", "white label"]
     question:
       en: "Can call centres resell it under their own brand?"
@@ -456,7 +456,7 @@ faq:
       en: "Yes. Our partner model lets a call centre offer AI after-hours and overflow call handling to its own clients under its own brand. You keep the client relationship and we run the technology. Details are agreed in a partner discussion."
       ja: "はい。当社のパートナーモデルにより、コールセンターは営業時間外や溢れ電話（オーバーフロー）の対応を、自社ブランドとしてクライアントに提供できます。クライアントとの関係は御社が維持し、当社は技術面を運営します。詳細はパートナー協議にて決定します。"
 
-  - id: v12
+  - id: messages-and-callbacks
     tags: ["messages", "callback", "booking"]
     question:
       en: "Can it take messages or book callbacks?"
@@ -465,7 +465,7 @@ faq:
       en: "Yes. When a caller needs a person, it collects their name, confirms the best number to reach them, and saves a callback request for your staff to follow up. Anything else it collects, such as the reason for the call, is set up for each business. A simple booking step can be added for businesses that take appointments."
       ja: "はい。発信者が担当者を必要とする場合、お名前を伺い、ご連絡先のお電話番号を確認して、スタッフが後からフォローアップできるように折り返しリクエストを保存します。用件など、その他に収集する内容は企業ごとに設定します。予約を受け付ける企業向けに、簡単な予約ステップを追加することも可能です。"
 
-  - id: v13
+  - id: after-call-visibility
     tags: ["dashboard", "call list", "summary", "status"]
     question:
       en: "What do we see after each call?"
@@ -474,7 +474,7 @@ faq:
       en: "Your staff see a call list with time, duration, status and a short AI summary, plus callback requests to follow up. The status shows whether the AI resolved the call, took a callback, made a booking or could not help."
       ja: "スタッフは、日時、通話時間、ステータス、AIによる簡単な要約が含まれた通話リストと、フォローアップ用の折り返しリクエストを確認できます。ステータスには、AIが解決したか、折り返しを受付したか、予約を行ったか、対応できなかったかが表示されます。"
 
-  - id: v14
+  - id: made-up-answers
     tags: ["accuracy", "hallucination", "made up answers"]
     question:
       en: "Will it make up answers?"
@@ -483,7 +483,7 @@ faq:
       en: "It is designed not to. It answers from the information you approve, and when it is not sure it says so and offers a callback or a person. During the pilot we test it on your real question types before anything goes live."
       ja: "作り出さないよう設計されています。承認された情報に基づいて回答し、確信のない場合はその旨を伝えた上で、折り返しや担当者への連絡を提案します。パイロット期間中に、実際の質問タイプでテストを行ってから本番稼働させます。"
 
-  - id: v15
+  - id: call-data-safety
     tags: ["security", "data", "privacy"]
     question:
       en: "Is our call data safe?"
@@ -492,7 +492,7 @@ faq:
       en: "We treat call data as confidential. Staff see summaries and status, while recordings and transcripts sit in a restricted archive. We do not hold a formal security certification yet and are working toward one. We agree data handling, storage and access in writing before any pilot."
       ja: "通話データは機密情報として取り扱います。スタッフは要約とステータスを閲覧できますが、録音データや文字起こしはアクセスが制限されたアーカイブに保存されます。現時点で正式なセキュリティ認証は取得しておらず、取得に向けた取り組みを進めています。データの取り扱い、保管、アクセス権については、パイロット開始前に書面で合意します。"
 
-  - id: v16
+  - id: call-recording
     tags: ["recording", "recorded calls"]
     question:
       en: "Are calls recorded?"
@@ -501,7 +501,7 @@ faq:
       en: "Calls can be recorded for quality review. When recording is on, the AI tells the caller at the start of the call. Which calls are recorded, who can listen and how long recordings are kept is agreed with you before launch."
       ja: "品質管理のために通話を録音することができます。録音が有効な場合、通話開始時にAIが発信者にその旨を伝えます。どの通話を録音するか、誰が聴取できるか、録音データの保存期間は、ローンチ前に事前に合意の上決定します。"
 
-  - id: v17
+  - id: urgent-and-emergency-calls
     tags: ["emergency", "urgent"]
     question:
       en: "Can it handle urgent or emergency calls?"
@@ -510,7 +510,7 @@ faq:
       en: "It is not an emergency service. For urgent situations we agree rules with each client, such as telling the caller to use the official emergency number and forwarding to staff when someone is available. We do not promise automatic emergency escalation."
       ja: "緊急サービスではありません。緊急時の状況については、公式の緊急通報用電話番号を利用するよう発信者に案内することや、スタッフが対応可能な場合に転送することなど、クライアントごとにルールを取り決めます。自動的な緊急エスカレーションはお約束していません。"
 
-  - id: v18
+  - id: control-what-it-says
     tags: ["control", "approved answers"]
     question:
       en: "Can we control what it says?"
@@ -519,7 +519,7 @@ faq:
       en: "Yes. Its answers come from an approved answer set for your business: hours, services, common questions and what to do when it cannot help. We set it up with you and update it when your information changes."
       ja: "はい。営業時間、サービス内容、よくある質問、対応できない場合の対処法など、ビジネス向けに承認された回答セットから回答が生成されます。お客様と一緒に設定を行い、情報が変更された際には適宜アップデートします。"
 
-  - id: v19
+  - id: how-a-pilot-works
     tags: ["pilot", "getting started"]
     question:
       en: "How does a pilot work?"
@@ -528,7 +528,7 @@ faq:
       en: "We start with a short pilot in four steps: validate your call types, measure how the agent performs on them, decide together whether it is worth it, then build the production version. You see results before you commit to a full rollout."
       ja: "以下の4つのステップによる短いパイロットから開始します：通話タイプの検証、エージェントのパフォーマンス測定、導入メリットの共同評価、本番バージョンの構築。本格的な導入を決定する前に、成果をご確認いただけます。"
 
-  - id: v20
+  - id: what-we-need-to-start
     tags: ["requirements", "what we need", "onboarding"]
     question:
       en: "What do you need from us to start?"
@@ -537,7 +537,7 @@ faq:
       en: "A list of your most common call types and questions, your opening hours, where calls should be forwarded and which languages you need. Call samples or scripts help a lot. We do the rest of the setup."
       ja: "最も頻繁にある通話タイプや質問のリスト、営業時間、転送先、必要な言語情報をご提供いただきます。実際の通話サンプルやスクリプトがあると非常にスムーズです。その他の設定は当社で行います。"
 
-  - id: v21
+  - id: phone-number-connection
     tags: ["phone number", "routing", "connect"]
     question:
       en: "How does it connect to our phone number?"
@@ -546,7 +546,7 @@ faq:
       en: "We look at how your calls reach you today and agree the simplest way to route them to the agent. This is decided in the first consultation, because every call centre's setup is different."
       ja: "現在の電話の着信方法を確認し、エージェントへルーティングする最もシンプルな方法を協議して決定します。コールセンターごとに設定が異なるため、最初のコンサルティングで決定します。"
 
-  - id: v22
+  - id: pricing
     tags: ["pricing", "cost", "price"]
     question:
       en: "How much does it cost?"
@@ -555,7 +555,7 @@ faq:
       en: "Pricing depends on call volume, languages and how much integration you need, so we do not publish a fixed price. After a short call we propose a clear quote, starting with a pilot you can evaluate."
       ja: "通話量、言語、必要な統合の度合いによって異なるため、固定料金は公開していません。簡単なヒアリングの後、評価可能なパイロットから始まる明確なお見積もりをご提案いたします。"
 
-  - id: v23
+  - id: use-outside-call-centres
     tags: ["other industries", "utilities", "chain stores"]
     question:
       en: "Does it work outside call centres?"
@@ -564,7 +564,7 @@ faq:
       en: "Yes. Utilities and chain businesses with many repeat calls can use it directly. We focus on call centres first, so that is where we can help you fastest."
       ja: "はい。繰り返し多い電話が発生するユーティリティ企業やチェーン企業なども直接ご利用いただけます。まずはコールセンターに焦点を当てているため、最速でサポートできる領域となっています。"
 
-  - id: v24
+  - id: crm-and-booking-integration
     tags: ["crm", "booking system", "integration"]
     question:
       en: "Can it connect to our CRM or booking system?"
@@ -573,7 +573,7 @@ faq:
       en: "Every call is logged with a summary and status, and a simple booking step can be added. Connecting to your CRM or ticketing system is scoped per project. Tell us which system you use and we will say what is realistic before you commit."
       ja: "すべての通話は要約とステータスとともに記録され、簡単な予約ステップを追加することも可能です。CRMやチケット管理システムとの連携はプロジェクトごとにスコープを定義します。ご利用中のシステムをお知らせいただければ、導入前に実現可能性をお伝えします。"
 
-  - id: w1
+  - id: offerings-besides-voice-agent
     tags: ["website", "offerings", "services"]
     question:
       en: "What do you offer besides the voice agent?"
@@ -582,7 +582,7 @@ faq:
       en: "Three things. The AI voice agent is our main product. We also build a one-week static website, and a full ecosystem: a custom website with its own CMS (editing screen) plus chatbot, voice agent, LINE, social media and booking, built around your business."
       ja: "主に3つ提供しています。AI音声エージェントが主力製品ですが、1週間で納品する静的ウェブサイトの構築、およびビジネスに合わせて構築された、専用CMS（編集画面）付きカスタムウェブサイト、チャットボット、音声エージェント、LINE、SNS、予約機能を含んだ完全なエコシステムの構築を行っています。"
 
-  - id: w2
+  - id: one-week-website
     tags: ["one-week website", "static website"]
     question:
       en: "What is the one-week website?"
@@ -591,7 +591,7 @@ faq:
       en: "A professional static website with clear pages for your services and contact details, delivered in about one week once we have your content and menu. It is the quickest way to get online, and you can upgrade to the full ecosystem later."
       ja: "サービス内容や連絡先を明確に掲載したプロ仕様の静的ウェブサイトで、コンテンツやメニューをご提供いただいてから約1週間で納品されます。オンライン化を最もスピーディーに実現する方法であり、後から完全なエコシステムへアップグレードすることも可能です。"
 
-  - id: w3
+  - id: ecosystem-website
     tags: ["ecosystem", "cms", "chatbot"]
     question:
       en: "What is the full ecosystem website?"
@@ -600,7 +600,7 @@ faq:
       en: "A custom system built around your business: a website with its own CMS, plus a chatbot, voice agent, LINE, social media and booking. Everything works together, so a customer can read, chat, call or book in one place."
       ja: "お客様のビジネスに合わせて構築されたカスタムシステムです。専用CMS付きウェブサイトに、チャットボット、音声エージェント、LINE、SNS、予約機能が統合されています。すべてが連携しているため、顧客は1つの場所で情報の閲覧、チャット、電話、予約を行うことができます。"
 
-  - id: w4
+  - id: editing-the-website
     tags: ["edit website", "cms"]
     question:
       en: "Can I edit the website myself?"
@@ -609,7 +609,7 @@ faq:
       en: "On the full ecosystem, yes. The CMS is an admin screen where you update text, photos and news without writing code. Ask us what you can edit on the one-week static site, since it is a simpler build."
       ja: "フルエコシステムの場合は可能です。CMSは管理画面になっており、コードを書かずにテキスト、写真、ニュースを更新できます。1週間静的サイトはよりシンプルな構築となっているため、編集可能な範囲についてはお問い合わせください。"
 
-  - id: w5
+  - id: which-option-to-choose
     tags: ["which option", "choose"]
     question:
       en: "Which option should I choose?"
@@ -618,7 +618,7 @@ faq:
       en: "If missed or overloaded calls are your problem, start with the voice agent. If you just need to be online quickly, choose the one-week website. If you want site, chat, calls and booking working together, choose the ecosystem."
       ja: "電話の取りこぼしや過負荷が問題であれば、音声エージェントから始めてください。早急にオンライン上に存在感を示したい場合は、1週間ウェブサイトをお選びください。サイト、チャット、電話、予約を連動させたい場合は、エコシステムをお選びください。"
 
-  - id: w6
+  - id: online-shops
     tags: ["online shop", "e-commerce"]
     question:
       en: "Do you build online shops?"
@@ -627,7 +627,7 @@ faq:
       en: "Not today. Our websites focus on business and service sites with content, enquiries, chat, voice and booking. We do not build e-commerce stores, and we would rather tell you now than waste your time."
       ja: "現時点では構築していません。当社のウェブサイトは、コンテンツ、問い合わせ、チャット、音声、予約を備えたビジネスおよびサービスサイトに特化しています。ECストアの構築は行っておりませんので、お時間を無駄にしないよう事前にお伝えしております。"
 
-  - id: c1
+  - id: who-is-techmirai-ai
     tags: ["company", "about", "who are you"]
     question:
       en: "Who is TechMirai AI?"
@@ -636,7 +636,7 @@ faq:
       en: "TechMirai AI is a Japan-based company building AI voice agents and business websites. Our founders work in Japan with an international engineering team. We focus on practical AI that answers real calls and does real work."
       ja: "TechMirai AIは、日本を拠点にAI音声エージェントやビジネス用ウェブサイトを開発している企業です。創業者たちは日本を拠点に活動し、国際的なエンジニアチームを擁しています。実際の電話対応を行い、実用的な仕事をする「実践的なAI」に焦点を当てています。"
 
-  - id: c2
+  - id: customers-and-case-studies
     tags: ["customers", "case studies", "references"]
     question:
       en: "Do you have customers or case studies?"
@@ -645,7 +645,7 @@ faq:
       en: "We are in our early-partner phase and building our first references with call centres. We can show a live demo and walk you through a pilot. We will share case studies once partners agree to be named."
       ja: "現在はアーリーパートナーフェーズにあり、コールセンター向けに最初の実績を構築している段階です。ライブデモの実施やパイロットのご案内が可能です。パートナー企業からの掲載許可が得られ次第、導入事例を共有いたします。"
 
-  - id: c3
+  - id: contact-and-book-demo
     tags: ["contact", "book a demo", "email", "meeting"]
     question:
       en: "How do I contact you or book a demo?"
@@ -654,7 +654,7 @@ faq:
       en: "I can take your name now, and our staff will contact you to arrange a meeting or a demo. You can also email info@techmirai-ai.com or use the contact form on our website, and tell us your call volume, languages and goals."
       ja: "今すぐお名前をお伺いし、担当者から面談やデモの日程調整のご連絡を差し上げることができます。info@techmirai-ai.com 宛てのメール、またはウェブサイトのお問い合わせフォームからも、通話量、言語、目標をお知らせいただけます。"
 
-  - id: c4
+  - id: english-or-japanese
     tags: ["language", "english", "japanese", "communication"]
     question:
       en: "Can we talk in English or Japanese?"
@@ -663,7 +663,7 @@ faq:
       en: "Yes. We work in both English and Japanese, and our website is available in both. Tell us which you prefer when you write, and we will reply in that language."
       ja: "はい。英語と日本語の両方で対応しており、ウェブサイトも両言語でご利用いただけます。お問い合わせの際にご希望の言語をお知らせいただければ、その言語でご返信いたします。"
 
-  - id: l1
+  - id: am-i-speaking-to-an-ai
     tags: ["ai", "am i speaking to an ai", "human"]
     question:
       en: "Am I speaking to an AI?"
@@ -672,7 +672,7 @@ faq:
       en: "Yes. I am Jenny, an AI voice agent for TechMirai AI. You are hearing the same kind of agent we build for call centres and businesses."
       ja: "はい、私はTechMirai AIのAI音声エージェント、ヒナタです。コールセンターや企業向けに構築している音声エージェントと同じ種類のものです。"
 
-  - id: l2
+  - id: transfer-me-to-a-person
     tags: ["transfer", "person", "human", "connect me"]
     question:
       en: "Can you transfer me to a person?"
@@ -681,7 +681,7 @@ faq:
       en: "I am sorry, I cannot connect you to a person on this line right now. I can take your name, and our staff will contact you on weekdays between 9 a.m. and 6 p.m. Japan time to arrange a meeting."
       ja: "申し訳ございません。この回線では、今すぐ担当者におつなぎすることができません。お名前をお伺いし、担当者から平日の午前9時から午後6時（日本時間）の間にご連絡して、面談の日程を調整いたします。"
 
-  - id: l3
+  - id: when-staff-will-contact-me
     tags: ["when will staff contact", "contact hours", "weekdays"]
     question:
       en: "When will your staff contact me?"
