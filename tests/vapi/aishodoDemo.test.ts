@@ -54,38 +54,72 @@ describe('aishodo-demo render', () => {
   });
 });
 
-describe('callback request with a spoken phone number', () => {
-  async function post(clientId: string, args: Record<string, string>) {
-    const saved: { callerPhone: string }[] = [];
-    const app = express();
-    app.use(express.json());
-    app.use(
-      callbackRequestRouter({
-        resolver: { resolve: () => ({ clientId, language: 'ja' }) },
-        callbacks: {
-          create: (input: { callerPhone: string }) => {
-            saved.push(input);
-            return Promise.resolve({ id: 'cb-1', ...input });
-          },
-        } as never,
-        notifier: { notify: () => Promise.resolve() },
-      }),
-    );
-    const response = await request(app)
-      .post('/callback-request')
-      .send({
-        message: {
-          type: 'tool-calls',
-          call: { id: 'call-1' },
-          assistant: { name: `${clientId}--ja` },
-          toolCallList: [
-            { id: 't1', type: 'function', function: { name: 'request_callback', arguments: args } },
-          ],
+/** Posts one `request_callback` tool call to the route and returns what it saved and answered. */
+async function post(
+  clientId: string,
+  args: Record<string, string>,
+  callExtras: Record<string, unknown> = {},
+) {
+  const saved: { callerPhone: string }[] = [];
+  const app = express();
+  app.use(express.json());
+  app.use(
+    callbackRequestRouter({
+      resolver: { resolve: () => ({ clientId, language: 'ja' }) },
+      callbacks: {
+        create: (input: { callerPhone: string }) => {
+          saved.push(input);
+          return Promise.resolve({ id: 'cb-1', ...input });
         },
-      });
-    return { saved, body: response.body as { results: { error?: string }[] } };
-  }
+      } as never,
+      notifier: { notify: () => Promise.resolve() },
+    }),
+  );
+  const response = await request(app)
+    .post('/callback-request')
+    .send({
+      message: {
+        type: 'tool-calls',
+        call: { id: 'call-1', ...callExtras },
+        assistant: { name: `${clientId}--ja` },
+        toolCallList: [
+          { id: 't1', type: 'function', function: { name: 'request_callback', arguments: args } },
+        ],
+      },
+    });
+  return { saved, body: response.body as { results: { error?: string }[] } };
+}
 
+describe.each(['sakura-seikotsuin', 'kanto-city-gas-demo', 'techmirai-ai'])(
+  '%s: callback with no phone number from the model',
+  (clientId) => {
+    const args = { callerName: 'テスト', reason: 'test reason' };
+    const record = {
+      clientId,
+      callId: 'call-1',
+      language: 'ja',
+      callerName: 'テスト',
+      reason: 'test reason',
+    };
+
+    test('saves the placeholder when the call carries no number', async () => {
+      const { saved, body } = await post(clientId, args);
+
+      expect(saved).toEqual([{ ...record, callerPhone: '000-0000-0000' }]);
+      expect(body.results[0]?.error).toBeUndefined();
+    });
+
+    test("saves the call's own number when it has one", async () => {
+      const { saved } = await post(clientId, args, {
+        assistantOverrides: { variableValues: { callerPhone: '09000002222' } },
+      });
+
+      expect(saved).toEqual([{ ...record, callerPhone: '09000002222' }]);
+    });
+  },
+);
+
+describe('callback request with a spoken phone number', () => {
   test('saves the spoken number in national form', async () => {
     const { saved } = await post(CLIENT_ID, {
       callerName: 'テスト',
