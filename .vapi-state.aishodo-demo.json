@@ -1,0 +1,13 @@
+{
+  "tools": {
+    "aishodo-demo--ja--request-callback": "ab3a8224-00b2-4a0d-9a50-afb57d4efb62",
+    "aishodo-demo--ja--log-call-topic": "1c79466b-8ecc-4d45-8d72-bb0b723550f4"
+  },
+  "assistants": {
+    "aishodo-demo--ja": "7e2b592f-5803-4dc5-840f-4f0b3ec334dc"
+  },
+  "squads": {},
+  "structuredOutputs": {
+    "aishodo-demo--call-outcome": "1b57a559-93d1-4b43-997f-5c368222b2aa"
+  }
+}
