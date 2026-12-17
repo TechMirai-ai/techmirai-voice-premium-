@@ -177,7 +177,8 @@ const languagesSchema = z.strictObject({
 
 const callbackSchema = z.strictObject({
   enabled: z.boolean(),
-  collect: z.array(z.enum(['name'])).min(1),
+  // `phone`: the callback tool also takes a number the caller says (web calls carry none).
+  collect: z.array(z.enum(['name', 'phone'])).min(1),
   offerWhen: z.array(z.enum(['no_faq_match', 'caller_asks_for_staff'])).min(1),
   /** Notification channels. Empty = database only — see FUTURE-FEATURES F-2. */
   notifiers: z.array(nonEmpty),
@@ -225,6 +226,11 @@ const promptOverridesSchema = z.strictObject({
   refusalPatterns: localizedTextSchema.optional(),
   /** VP-21. Explicit "never claim / never guess / never disclose" rules (English meta-instruction). */
   guardrails: nonEmpty.optional(),
+  /**
+   * A client's own complete system prompt, used instead of the shared sections. The shared ending
+   * and call-classification rules are still appended, since the tools depend on them.
+   */
+  systemPrompt: nonEmpty.optional(),
 });
 
 /**

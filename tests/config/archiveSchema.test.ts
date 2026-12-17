@@ -118,9 +118,9 @@ describe('archive config (per-client Google archive)', () => {
     const { conflicts, sharedByDemo } = analyzeSharing(entries);
 
     expect(conflicts).toEqual([]);
-    // The only sharing that exists is the two demo clients.
+    // The only sharing that exists is the demo clients.
     for (const group of sharedByDemo) {
-      expect(group.clients).toEqual(['kanto-city-gas-demo', 'sakura-seikotsuin']);
+      expect(group.clients).toEqual(['aishodo-demo', 'kanto-city-gas-demo', 'sakura-seikotsuin']);
     }
   });
 });

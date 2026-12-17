@@ -661,6 +661,9 @@ export function buildSystemPrompt(
     throw new UnsupportedLanguageError(config.clientId, language, config.languages.supported);
   }
 
+  const ownPrompt = config.promptOverrides?.systemPrompt;
+  if (ownPrompt) return [ownPrompt, endingSection(config, language, faq)].join('\n\n');
+
   const sections = [
     identitySection(config, language),
     ...emergencySection(config, language),

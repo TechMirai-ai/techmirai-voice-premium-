@@ -1,12 +1,15 @@
 /**
  * POST /api/voice/callback-request — the `request_callback` tool's endpoint.
- * Saves the caller's name and reason for staff to act on. The phone number is the demo
- * placeholder until real caller-ID exists (src/lib/demoCallerPhone.ts).
+ * Saves the caller's name and reason for staff to act on. The phone number is the one the caller
+ * said (only for clients with `callback.collect: [.., phone]`), else the call's own number, else
+ * the demo placeholder (src/lib/demoCallerPhone.ts).
  * The ONLY place personal data is stored; it never reaches a log unredacted.
  */
 import { Router } from 'express';
 import { z } from 'zod';
 
+import { loadClient } from '../config/loadClient.js';
+import { normalizeCallerPhone } from '../lib/callerPhone.js';
 import { logger } from '../lib/logger.js';
 import { DEMO_PLACEHOLDER_PHONE } from '../lib/demoCallerPhone.js';
 import { notifySafely, type CallbackNotifier } from '../lib/callbackNotifier.js';
@@ -26,6 +29,7 @@ const normalize = (value: string): string => value.normalize('NFKC').trim();
 const argumentsSchema = z.object({
   callerName: z.string().transform(normalize).pipe(z.string().min(1).max(MAX_NAME_LENGTH)),
   reason: z.string().transform(normalize).pipe(z.string().max(MAX_REASON_LENGTH)).optional(),
+  callerPhone: z.string().optional(),
 });
 
 export interface CallbackRequestRouteDeps {
@@ -62,13 +66,28 @@ export function callbackRequestRouter(deps: CallbackRequestRouteDeps): Router {
           );
         }
 
+        const collectsPhone = loadClient(context.clientId).callback.collect.includes('phone');
+        const spoken = collectsPhone ? parsed.data.callerPhone : undefined;
+        const spokenPhone = spoken ? normalizeCallerPhone(spoken) : undefined;
+        if (spoken && !spokenPhone) {
+          logger.warn('callback request rejected: invalid arguments', {
+            clientId: context.clientId,
+            callId: context.callId,
+            fields: 'callerPhone',
+          });
+          return errorResult(
+            call,
+            'Invalid or missing: callerPhone. Ask the caller to repeat it, then try again.',
+          );
+        }
+
         const saved = await deps.callbacks.create({
           clientId: context.clientId,
           callId: context.callId,
           language: context.language,
           callerName: parsed.data.callerName,
           // The number typed on the demo page (VP-15); the placeholder only when a call has none.
-          callerPhone: context.callerPhone ?? DEMO_PLACEHOLDER_PHONE,
+          callerPhone: spokenPhone ?? context.callerPhone ?? DEMO_PLACEHOLDER_PHONE,
           reason: parsed.data.reason ?? null,
         });
 

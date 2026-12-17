@@ -597,21 +597,32 @@ export function renderAssistant(
     ? consultationLine(config, language, 'failed')
     : failureMessage;
 
+  const takesPhone = config.callback.collect.includes('phone');
   const callbackTool: VapiFunctionToolPayload = {
     type: 'function',
     function: {
       name: REQUEST_CALLBACK_FUNCTION_NAME,
-      description: "Records the caller's name and a short reason so staff can call them back.",
+      description: takesPhone
+        ? "Records the caller's name, phone number and a short reason."
+        : "Records the caller's name and a short reason so staff can call them back.",
       parameters: {
         type: 'object',
         properties: {
           callerName: { type: 'string', description: "The caller's name." },
+          ...(takesPhone
+            ? {
+                callerPhone: {
+                  type: 'string' as const,
+                  description: 'The phone number the caller said, digits only.',
+                },
+              }
+            : {}),
           reason: {
             type: 'string',
             description: 'A short summary of what the caller was asking about.',
           },
         },
-        required: ['callerName'],
+        required: takesPhone ? ['callerName', 'callerPhone'] : ['callerName'],
       },
     },
     server: { url: callbackUrl, credentialId: options.credentialId },

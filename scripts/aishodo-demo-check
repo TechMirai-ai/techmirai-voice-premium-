@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Offline checks for the built aishodo-demo files. Free: no network, no Vapi.
+
+Usage: scripts/aishodo-demo-check [demo-dir]   (default ~/Documents/aishodo-demo)
+Run scripts/aishodo-demo-build first. Exits 1 if any check fails.
+"""
+import json
+import re
+import sys
+from importlib.machinery import SourceFileLoader
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+build = SourceFileLoader("build", str(HERE / "aishodo-demo-build")).load_module()
+
+PHONE = re.compile(r"(?<![\d-])(?:0\d{1,4}[-ー (]\d{1,4}[-ー )]\d{3,4}|0\d{9,10}|\+81[\d -]{8,})")
+# A clock time or range. "24時間" (24 hours, the contact form) is a duration, not opening hours.
+HOURS = re.compile(r"\d{1,2}[:：]\d{2}|\d{1,2}時(?!間)|\b\d{1,2}\s?[ap]\.?m\b", re.I)
+PLACEHOLDER = re.compile(r"\{\{|\}\}|\[\[|\]\]|TODO|TBD|XXX|〇〇|○○|△△|lorem", re.I)
+SECRET = re.compile(r"sk-[\w-]{16,}|AIza[\w-]{30,}|BEGIN [A-Z ]*PRIVATE KEY|Bearer [\w.-]{20,}")
+
+
+def wo_overrides(demo):
+    """The two replacement answers, read from the work order itself."""
+    text = (demo / "WO-aishodo-demo-1.md").read_text(encoding="utf-8")
+    found = re.findall(r"FAQ (\d+) \([^)]*\):\s*\n\s*- JA: (.+?)\s*\n", text)
+    return {int(n): ja for n, ja in found}
+
+
+BOOKING = re.compile(r"book(?:ed|ing)?s?\b|reserv|appointment|予約", re.I)
+BOOKING_TOOL = re.compile(r"book|reserv|appointment|availab|patient|recall|postal", re.I)
+
+
+def wo_demo_line(demo):
+    text = (demo / "WO-aishodo-demo-2.md").read_text(encoding="utf-8")
+    return re.search(r"Rule 5 now says.*?- JA: (.+?)\s*\n", text, re.S)[1]
+
+
+def env_values():
+    env = REPO / ".env"
+    if not env.exists():
+        return []
+    pairs = (l.split("=", 1) for l in env.read_text().splitlines() if "=" in l and l[0] != "#")
+    return [v.strip().strip("'\"") for _, v in pairs if len(v.strip().strip("'\"")) >= 12]
+
+
+def main():
+    demo = Path(sys.argv[1] if len(sys.argv) > 1 else "~/Documents/aishodo-demo").expanduser()
+    kb = json.loads((demo / "kb.json").read_text(encoding="utf-8"))
+    products = json.loads((demo / "products.json").read_text(encoding="utf-8"))
+    prompt = (demo / "prompt.txt").read_text(encoding="utf-8")
+    assistant = json.loads((demo / "assistant.json").read_text(encoding="utf-8"))
+    rendered, assistant = assistant, assistant["assistant"]
+    overrides = wo_overrides(demo)
+    expected = {f["n"]: f["answer_ja"] for f in build.parse_faqs(demo / build.DOCX)}
+    expected = {**expected, **overrides}
+    failures = []
+
+    def check(ok, message):
+        if not ok:
+            failures.append(message)
+
+    check(len(kb) == 36, f"kb.json has {len(kb)} entries, not 36")
+    check(sorted(overrides) == [13, 20], "could not read both overrides from the work order")
+    for n, answer in expected.items():
+        check(f"A: {answer}\n" in prompt, f"FAQ {n:02d} answer is not verbatim in the prompt")
+
+    check(len(products) == 3, f"products.json has {len(products)} products, not 3")
+    for p in products:
+        section = prompt.split(f"## {p['name']}\n", 1)
+        body = section[1].split("\n## ", 1)[0] if len(section) == 2 else ""
+        check(bool(p["price"]) and f"- Price: {p['price']}\n" in body + "\n",
+              f"{p['name']}: missing from the prompt or price differs")
+
+    check(not BOOKING.search(prompt), "booking/reservation/appointment wording in the prompt")
+    check(wo_demo_line(demo) in prompt, "the demo sentence from work order 2 is missing")
+    names = [t["function"]["name"] for t in rendered["tools"]]
+    names += [t.get("function", {}).get("name", t["type"]) for t in assistant["model"].get("tools", [])]
+    bad = [n for n in names if BOOKING_TOOL.search(n)]
+    check(not bad, f"booking-related tools: {bad}")
+
+    spoken = prompt + "\n" + assistant["firstMessage"]
+    for label, pattern in (("phone number", PHONE), ("hours", HOURS), ("placeholder", PLACEHOLDER)):
+        hit = pattern.search(spoken)
+        check(hit is None, f"{label} in the prompt: {hit[0] if hit else ''}")
+
+    check(assistant["model"]["messages"][0]["content"] == prompt,
+          "assistant.json does not carry prompt.txt (rebuild)")
+
+    new_files = [*(REPO / "clients" / "aishodo-demo").iterdir(), *HERE.glob("aishodo-demo-*"),
+                 REPO / "tests" / "vapi" / "aishodoDemo.test.ts", REPO / "src" / "cli" / "renderClient.ts",
+                 *(demo / name for name in ("kb.json", "products.json", "prompt.txt",
+                                            "assistant.json", "test-sheet.md"))]
+    secrets = env_values()
+    for path in filter(Path.is_file, new_files):
+        text = path.read_text(encoding="utf-8")
+        check(not SECRET.search(text) and not any(v in text for v in secrets),
+              f"possible secret in {path.name}")
+
+    for failure in failures:
+        print(f"FAIL: {failure}")
+    print(f"{len(failures)} failure(s)" if failures else "All checks passed")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()

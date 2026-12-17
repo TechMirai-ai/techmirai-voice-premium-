@@ -1,0 +1,139 @@
+{
+  "demoLine": "これはデモのため、いただいた内容は記録されますが、愛粧堂の担当者には届きません。",
+  "demoLineEn": "This is a demo, so your details are recorded but do not reach Aishodo staff.",
+  "overrides": {
+    "13": {
+      "answer_ja": "産地については、こちらでは確認できません。担当者から折り返しご連絡いたしますので、お名前とお電話番号をお伺いしてもよろしいでしょうか。",
+      "answer_en": "I cannot confirm the place of manufacture here. A staff member will call you back; may I take your name and phone number?"
+    },
+    "20": {
+      "answer_ja": "ご注文確定後、通常数営業日以内に発送いたします。正確な日数については、担当者から折り返しご案内しますので、お名前とお電話番号をお伺いしてもよろしいでしょうか。",
+      "answer_en": "After your order is confirmed, we usually ship within a few business days. A staff member will call you back with the exact number of days; may I take your name and phone number?"
+    }
+  },
+  "client": {
+    "clientId": "aishodo-demo",
+    "status": "demo",
+    "business": {
+      "type": "company",
+      "name": { "ja": "愛粧堂" },
+      "address": { "postalCode": "110-0015", "ja": "東京都台東区東上野1丁目14番5号、7階" },
+      "phone": { "display": "-", "e164": "+810000000000" },
+      "website": "https://shop.aishodo.com",
+      "hours": {
+        "timezone": "Asia/Tokyo",
+        "weekly": {
+          "mon": "closed",
+          "tue": "closed",
+          "wed": "closed",
+          "thu": "closed",
+          "fri": "closed",
+          "sat": "closed",
+          "sun": "closed"
+        }
+      }
+    },
+    "languages": {
+      "default": "ja",
+      "supported": ["ja"],
+      "settings": {
+        "ja": {
+          "voice": { "provider": "cartesia", "voiceId": "e63d7d05-76b0-4ff5-b8fb-503a82688bfe" },
+          "transcriber": { "provider": "deepgram", "model": "nova-3", "language": "ja" },
+          "switchKeywords": ["日本語", "Japanese"],
+          "endCallPhrases": ["失礼いたします", "失礼します"],
+          "callerDoneExamples": [
+            "ありがとうございました",
+            "以上です",
+            "いえ、大丈夫です、ありがとうございます",
+            "わかりました、ありがとうございました",
+            "はい、結構です"
+          ],
+          "pleaseWaitVariants": [
+            "少々お待ちいただけますでしょうか。",
+            "恐れ入ります、少々お待ちくださいませ。"
+          ],
+          "stopSpeakingPlan": {
+            "numWords": 1,
+            "acknowledgementPhrases": [
+              "はい",
+              "ええ",
+              "うん",
+              "そうですね",
+              "そうですか",
+              "なるほど",
+              "はいはい",
+              "うんうん",
+              "ああ"
+            ]
+          }
+        }
+      }
+    },
+    "callback": {
+      "enabled": true,
+      "collect": ["name", "phone"],
+      "offerWhen": ["no_faq_match", "caller_asks_for_staff"],
+      "notifiers": []
+    },
+    "safety": { "noMedicalAdvice": true },
+    "promptOverrides": {
+      "businessNoun": "company",
+      "staffLabel": "the team reviewing this demo",
+      "noBooking": true
+    },
+    "scripts": {
+      "greeting": {
+        "ja": "お電話ありがとうございます。こちらは愛粧堂のデモ用AIアシスタントです。公式サイトの情報をもとに作った試作版で、内容は確認中です。ご用件をどうぞ。"
+      },
+      "englishGreeting": {
+        "ja": "お電話ありがとうございます。こちらは愛粧堂のデモ用AIアシスタントです。公式サイトの情報をもとに作った試作版で、内容は確認中です。ご用件をどうぞ。"
+      },
+      "returningGreeting": {
+        "ja": "お電話ありがとうございます。こちらは愛粧堂のデモ用AIアシスタントです。公式サイトの情報をもとに作った試作版で、内容は確認中です。ご用件をどうぞ。"
+      },
+      "handoffToJapanese": { "ja": "日本語で承ります。ご用件をお伺いいたします。" },
+      "anythingElse": { "ja": "ほかに何かお手伝いできることはございますか？" },
+      "noMatch": {
+        "ja": "申し訳ございません。その件については、こちらでは確認できません。"
+      },
+      "staffContactOffer": { "ja": "かしこまりました。お名前を伺ってもよろしいでしょうか？" },
+      "askName": { "ja": "お名前を伺ってもよろしいでしょうか？" },
+      "confirmName": { "ja": "確認いたします。お名前は[[callerName]]様でよろしいでしょうか？" },
+      "askContactNumber": { "ja": "お電話番号を伺ってもよろしいでしょうか？" },
+      "callbackSaved": {
+        "ja": "これはデモのため、いただいた内容は記録されますが、愛粧堂の担当者には届きません。"
+      },
+      "callbackFailed": {
+        "ja": "申し訳ございません。情報を保存できませんでした。恐れ入りますが、時間をおいて、もう一度お電話いただけますでしょうか。"
+      },
+      "pleaseWait": { "ja": "少々お待ちくださいませ。" },
+      "didNotCatch": {
+        "ja": "申し訳ございません。うまく聞き取れませんでした。もう一度おっしゃっていただけますか？"
+      },
+      "repeatedMisunderstanding": {
+        "ja": "申し訳ございません。お電話が遠いようですので、お手数ですが、少し時間をおいておかけ直しいただけますでしょうか。失礼いたします。"
+      },
+      "noMedicalAdvice": { "ja": "申し訳ございません。医学的なアドバイスはいたしかねます。" },
+      "goodbye": { "ja": "お電話いただき、誠にありがとうございました。失礼いたします。" },
+      "silenceRepeat": { "ja": "ゆっくりで大丈夫ですので、ご都合のよいときにお聞かせください。" },
+      "silenceCheck1": { "ja": "もしもし、お聞きになれますでしょうか？" },
+      "silenceCheck2": { "ja": "お電話はつながっておりますでしょうか？" },
+      "silenceEnding": {
+        "ja": "お返事がないようですので、お電話を終了させていただきます。お電話ありがとうございました。失礼いたします。"
+      },
+      "reservationAskType": { "ja": "ほかに何かお手伝いできることはございますか？" },
+      "reservationAskService": { "ja": "ほかに何かお手伝いできることはございますか？" },
+      "reservationAskDateTime": { "ja": "ほかに何かお手伝いできることはございますか？" },
+      "reservationPatientNotFound": { "ja": "ほかに何かお手伝いできることはございますか？" },
+      "reservationSaved": { "ja": "ほかに何かお手伝いできることはございますか？" },
+      "reservationFailed": { "ja": "ほかに何かお手伝いできることはございますか？" }
+    },
+    "archive": {
+      "sheetIdEnv": "GOOGLE_ARCHIVE_SHEET_ID",
+      "audioFolderIdEnv": "GOOGLE_ARCHIVE_DRIVE_FOLDER_ID",
+      "transcriptFolderIdEnv": "GOOGLE_ARCHIVE_TRANSCRIPT_FOLDER_ID",
+      "sharedDemoArchive": true
+    }
+  }
+}
