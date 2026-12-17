@@ -33,9 +33,12 @@ BOOKING = re.compile(r"book(?:ed|ing)?s?\b|reserv|appointment|予約", re.I)
 BOOKING_TOOL = re.compile(r"book|reserv|appointment|availab|patient|recall|postal", re.I)
 
 
-def wo_demo_line(demo):
-    text = (demo / "WO-aishodo-demo-2.md").read_text(encoding="utf-8")
-    return re.search(r"Rule 5 now says.*?- JA: (.+?)\s*\n", text, re.S)[1]
+def dummy_values_pattern(client):
+    """The stand-ins the config format forces on us: a dummy phone number and "closed" hours."""
+    e164 = client["business"]["phone"]["e164"]
+    national = "0" + e164.removeprefix("+81")
+    numbers = "|".join(re.escape(n) for n in (e164, national, "000-0000-0000"))
+    return re.compile(numbers + r"|\bclosed\b|定休|休業", re.I)
 
 
 def env_values():
@@ -75,7 +78,10 @@ def main():
               f"{p['name']}: missing from the prompt or price differs")
 
     check(not BOOKING.search(prompt), "booking/reservation/appointment wording in the prompt")
-    check(wo_demo_line(demo) in prompt, "the demo sentence from work order 2 is missing")
+    settings = json.loads((build.CLIENT / "settings.json").read_text(encoding="utf-8"))
+    check(settings["demoLine"] in prompt, "the demo sentence in settings.json is missing")
+    dummy = dummy_values_pattern(settings["client"]).search(prompt + assistant["firstMessage"])
+    check(dummy is None, f"dummy phone or closed hours in the prompt: {dummy[0] if dummy else ''}")
     names = [t["function"]["name"] for t in rendered["tools"]]
     names += [t.get("function", {}).get("name", t["type"]) for t in assistant["model"].get("tools", [])]
     bad = [n for n in names if BOOKING_TOOL.search(n)]
