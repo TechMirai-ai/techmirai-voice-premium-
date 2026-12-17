@@ -29,7 +29,8 @@ const normalize = (value: string): string => value.normalize('NFKC').trim();
 const argumentsSchema = z.object({
   callerName: z.string().transform(normalize).pipe(z.string().min(1).max(MAX_NAME_LENGTH)),
   reason: z.string().transform(normalize).pipe(z.string().max(MAX_REASON_LENGTH)).optional(),
-  callerPhone: z.string().optional(),
+  // Any type here: only clients that collect a phone number validate it, the rest ignore it.
+  callerPhone: z.unknown().optional(),
 });
 
 export interface CallbackRequestRouteDeps {
@@ -68,8 +69,9 @@ export function callbackRequestRouter(deps: CallbackRequestRouteDeps): Router {
 
         const collectsPhone = loadClient(context.clientId).callback.collect.includes('phone');
         const spoken = collectsPhone ? parsed.data.callerPhone : undefined;
-        const spokenPhone = spoken ? normalizeCallerPhone(spoken) : undefined;
-        if (spoken && !spokenPhone) {
+        const spokenPhone =
+          typeof spoken === 'string' && spoken ? normalizeCallerPhone(spoken) : undefined;
+        if (spoken !== undefined && spoken !== '' && !spokenPhone) {
           logger.warn('callback request rejected: invalid arguments', {
             clientId: context.clientId,
             callId: context.callId,

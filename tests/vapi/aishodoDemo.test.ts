@@ -57,7 +57,7 @@ describe('aishodo-demo render', () => {
 /** Posts one `request_callback` tool call to the route and returns what it saved and answered. */
 async function post(
   clientId: string,
-  args: Record<string, string>,
+  args: Record<string, unknown>,
   callExtras: Record<string, unknown> = {},
 ) {
   const saved: { callerPhone: string }[] = [];
@@ -116,6 +116,16 @@ describe.each(['sakura-seikotsuin', 'kanto-city-gas-demo', 'techmirai-ai'])(
 
       expect(saved).toEqual([{ ...record, callerPhone: '09000002222' }]);
     });
+
+    test.each([9000001111, null, true, ['09000001111'], { number: '09000001111' }])(
+      'ignores a callerPhone from the model that is not text: %j',
+      async (callerPhone) => {
+        const { saved, body } = await post(clientId, { ...args, callerPhone });
+
+        expect(saved).toEqual([{ ...record, callerPhone: '000-0000-0000' }]);
+        expect(body.results[0]?.error).toBeUndefined();
+      },
+    );
   },
 );
 
@@ -131,6 +141,16 @@ describe('callback request with a spoken phone number', () => {
 
   test('rejects a number that is not a phone number', async () => {
     const { saved, body } = await post(CLIENT_ID, { callerName: 'テスト', callerPhone: '123' });
+
+    expect(saved).toEqual([]);
+    expect(body.results[0]?.error).toMatch(/callerPhone/);
+  });
+
+  test('rejects a number that is not text', async () => {
+    const { saved, body } = await post(CLIENT_ID, {
+      callerName: 'テスト',
+      callerPhone: 9000001111,
+    });
 
     expect(saved).toEqual([]);
     expect(body.results[0]?.error).toMatch(/callerPhone/);
