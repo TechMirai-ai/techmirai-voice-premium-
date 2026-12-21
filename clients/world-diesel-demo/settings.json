@@ -1,0 +1,153 @@
+{
+  "client": {
+    "clientId": "world-diesel-demo",
+    "status": "demo",
+    "business": {
+      "type": "company",
+      "name": { "en": "World Diesel Services" },
+      "address": { "postalCode": "-", "en": "Lahore, Pakistan" },
+      "phone": { "display": "-", "e164": "+920000000000" },
+      "website": "https://worlddieselservices.com",
+      "hours": {
+        "timezone": "Asia/Karachi",
+        "weekly": {
+          "mon": "closed",
+          "tue": "closed",
+          "wed": "closed",
+          "thu": "closed",
+          "fri": "closed",
+          "sat": "closed",
+          "sun": "closed"
+        }
+      }
+    },
+    "languages": {
+      "default": "en",
+      "supported": ["en"],
+      "settings": {
+        "en": {
+          "voice": { "provider": "cartesia", "voiceId": "e4d5f4c4-6601-4779-bee1-b3c14d629dc6" },
+          "transcriber": { "provider": "deepgram", "model": "nova-3", "language": "en" },
+          "switchKeywords": ["English"],
+          "endCallPhrases": ["goodbye", "have a great day"],
+          "callerDoneExamples": [
+            "Thank you very much",
+            "That's all",
+            "No, that's all, thank you",
+            "Got it, thank you",
+            "OK, thanks"
+          ],
+          "avoidRepeatedAcknowledgement": true,
+          "pleaseWaitVariants": [
+            "Just a moment, please.",
+            "One second, please.",
+            "Please bear with me for a moment."
+          ]
+        }
+      }
+    },
+    "callback": {
+      "enabled": true,
+      "collect": ["name"],
+      "offerWhen": ["no_faq_match", "caller_asks_for_staff"],
+      "notifiers": []
+    },
+    "safety": { "noMedicalAdvice": false },
+    "promptOverrides": {
+      "businessNoun": "company",
+      "staffLabel": "the World Diesel Services team",
+      "noBooking": true
+    },
+    "scripts": {
+      "greeting": {
+        "en": "World Diesel Services, this is Sam, the AI assistant. This call is recorded to improve our service. Are you looking for an ECM or another engine part?"
+      },
+      "englishGreeting": {
+        "en": "World Diesel Services, this is Sam, the AI assistant. This call is recorded to improve our service. Are you looking for an ECM or another engine part?"
+      },
+      "returningGreeting": {
+        "en": "World Diesel Services, this is Sam, the AI assistant. This call is recorded to improve our service. Are you looking for an ECM or another engine part?"
+      },
+      "handoffToJapanese": { "en": "Sorry, I can only help in English." },
+      "anythingElse": { "en": "Is there anything else I can help you with?" },
+      "noMatch": { "en": "I'm sorry, I can't confirm that here. The team will confirm it." },
+      "staffContactOffer": { "en": "Of course. May I have your name, please?" },
+      "askName": { "en": "May I have your name, please?" },
+      "confirmName": { "en": "Just to confirm, that's [[callerName]], correct?" },
+      "askContactNumber": {
+        "en": "May we message you on the number you typed on the call page?"
+      },
+      "callbackSaved": {
+        "en": "I have saved your request. In the live service, the team will message you on WhatsApp and ask for photos of the ECM label and the engine plate. This is a demo, so no message will be sent."
+      },
+      "callbackFailed": {
+        "en": "I'm sorry, I could not save your request. Please try the call again a little later."
+      },
+      "pleaseWait": { "en": "One moment, please." },
+      "didNotCatch": {
+        "en": "I'm sorry, I didn't quite catch that. Could you say it again, please?"
+      },
+      "repeatedMisunderstanding": {
+        "en": "I'm sorry, the line seems unclear. Could you please call again a little later? Goodbye."
+      },
+      "noMedicalAdvice": { "en": "I'm sorry, I can't help with that." },
+      "goodbye": { "en": "Thank you for your call. Have a great day." },
+      "silenceRepeat": { "en": "Take your time. I'm happy to help whenever you're ready." },
+      "silenceCheck1": { "en": "Hello, can you hear me?" },
+      "silenceCheck2": { "en": "Are you still on the line?" },
+      "silenceEnding": {
+        "en": "As I haven't heard a response, I'll end this call now. Thank you for calling. Goodbye."
+      },
+      "reservationAskType": { "en": "Is there anything else I can help you with?" },
+      "reservationAskService": { "en": "Is there anything else I can help you with?" },
+      "reservationAskDateTime": { "en": "Is there anything else I can help you with?" },
+      "reservationPatientNotFound": { "en": "Is there anything else I can help you with?" },
+      "reservationSaved": { "en": "Is there anything else I can help you with?" },
+      "reservationFailed": { "en": "Is there anything else I can help you with?" }
+    },
+    "archive": {
+      "sheetIdEnv": "GOOGLE_ARCHIVE_SHEET_ID",
+      "audioFolderIdEnv": "GOOGLE_ARCHIVE_DRIVE_FOLDER_ID",
+      "transcriptFolderIdEnv": "GOOGLE_ARCHIVE_TRANSCRIPT_FOLDER_ID",
+      "sharedDemoArchive": true
+    },
+    "faq": [
+      {
+        "id": "ecm-price-lookup",
+        "tags": ["price"],
+        "question": { "en": "How much is this ECM?" },
+        "answer": { "en": "Only listed prices are quoted; the team confirms the final price." }
+      },
+      {
+        "id": "part-quote-request",
+        "tags": ["quote"],
+        "question": { "en": "I need a part that is not on the price list." },
+        "answer": { "en": "The team will send a quote." }
+      },
+      {
+        "id": "ecm-programming-question",
+        "tags": ["programming"],
+        "question": { "en": "Does the ECM need programming, and what does it cost?" },
+        "answer": { "en": "The team will confirm programming details." }
+      },
+      {
+        "id": "stock-or-shipping-question",
+        "tags": ["stock", "shipping"],
+        "question": { "en": "Is it in stock, and how fast can it ship?" },
+        "answer": { "en": "The team will confirm stock, delivery time and shipping." }
+      },
+      {
+        "id": "payment-question",
+        "tags": ["payment"],
+        "question": { "en": "Can I pay now?" },
+        "answer": { "en": "No payment is taken on the call; the team will follow up." }
+      },
+      {
+        "id": "emission-system-removal-request",
+        "tags": ["dpf", "scr", "egr", "immobiliser"],
+        "question": { "en": "Can you help remove a DPF, SCR, EGR or an immobiliser?" },
+        "answer": { "en": "I can't help with that." }
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Offline checks for the built world-diesel-demo files. Free: no network, no Vapi.
+
+Usage: scripts/world-diesel-demo-check [demo-dir]   (default docs/world-diesel-demo in this repo)
+Run scripts/world-diesel-demo-build first. Exits 1 if any check fails.
+"""
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+
+LISTED_PRICES = """\
+Caterpillar C6.6 331-7540, generator 1500/1800 RPM: 800
+Caterpillar 132-2148: 1000
+Caterpillar 3512 (diesel, gas or generator): 2000
+Caterpillar 3516 (including diesel generator): 2000
+Caterpillar gas ECM 151-4790, for 3516 and 3520: 1400
+Cummins ISM or ISX, number 3408501: 1000 (team must confirm fit)
+Cummins Celect Plus 3090528, 3096662 or 3408300: 1200
+Perkins 2500 series, 1500/1800 RPM: 1350
+Perkins 1300 generator 1833342C1: 1600
+Volvo D9 941 generator 1500/1800 RPM: 1500
+Volvo 1641 generator 1500/1800 RPM: 1500
+Volvo D13: 1800
+Volvo D12: 2500""".splitlines()
+HELD = ["Caterpillar C9", "Caterpillar 3126", "Perkins 1004", "1006", "John Deere RE526588"]
+DEMO_SENTENCE = "This is a demo, so no message will be sent"
+RECORDING = "This call is recorded"
+BOOKING = re.compile(r"book(?:ed|ing)?s?\b|reserv|appointment", re.I)
+BOOKING_TOOL = re.compile(r"book|reserv|appointment|availab|patient|recall|postal", re.I)
+PHONE = re.compile(r"\+\d[\d ()-]{7,}|\(\d{3}\)\s?\d{3}|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b|\d{10,}")
+SECRET = re.compile(r"sk-[\w-]{16,}|AIza[\w-]{30,}|BEGIN [A-Z ]*PRIVATE KEY|Bearer [\w.-]{20,}")
+PLACEHOLDER = re.compile(r"\{\{|\}\}|\[\[|\]\]|TODO|TBD|XXX|lorem", re.I)
+SECRET_ENV_NAME = re.compile(r"KEY|SECRET|TOKEN|PASSWORD|DATABASE_URL", re.I)
+
+REASON_TEMPLATE = (
+    "Engine: {engine}; Part: {part}; Part no.: {number}; Serial: {serial}; Use: {use}; "
+    "Programming: {programming}; Country: {country}; WhatsApp OK: {whatsapp}"
+)
+REALISTIC = dict(
+    engine="Caterpillar 3516 generator", part="ECM", number="151-4790", serial="BDB01234",
+    use="generator", programming="unknown", country="United Arab Emirates", whatsapp="yes",
+)
+# Every field far longer than a real answer, to show the margin.
+WORST_CASE = {key: "x" * 40 for key in REALISTIC}
+
+
+def secret_values():
+    """Secret-looking values from .env, never printed. Empty when there is no .env."""
+    env = REPO / ".env"
+    if not env.exists():
+        return []
+    pairs = (line.split("=", 1) for line in env.read_text().splitlines() if "=" in line and line[0] != "#")
+    return [v.strip().strip("\"'") for k, v in pairs if SECRET_ENV_NAME.search(k) and len(v.strip()) >= 8]
+
+
+def max_reason_length():
+    source = (REPO / "src" / "routes" / "callbackRequest.ts").read_text(encoding="utf-8")
+    found = re.search(r"const MAX_REASON_LENGTH = (\d+);", source)
+    if not found:
+        raise SystemExit("could not read MAX_REASON_LENGTH from src/routes/callbackRequest.ts")
+    return int(found[1])
+
+
+def main():
+    demo = Path(sys.argv[1] if len(sys.argv) > 1 else REPO / "docs" / "world-diesel-demo").expanduser()
+    rendered = json.loads((demo / "assistant.json").read_text(encoding="utf-8"))
+    prompt = (demo / "prompt.txt").read_text(encoding="utf-8")
+    assistant = rendered["assistant"]
+    first_message = assistant["firstMessage"]
+    limit = max_reason_length()
+    results = []
+
+    def check(name, ok, detail=""):
+        results.append(ok)
+        print(f"{'PASS' if ok else 'FAIL'}  {name}" + (f"  ({detail})" if detail else ""))
+
+    # 1. Prices: all 13 exactly as written, nothing priced for the held items.
+    missing = [line for line in LISTED_PRICES if line not in prompt.splitlines()]
+    check("all 13 listed prices are in the prompt exactly", not missing, f"missing: {missing}" if missing else "13/13")
+    listed_block = prompt.split("LISTED PRICES", 1)[1].split("NOT ON THE LIST", 1)[0]
+    held_in_list = [name for name in HELD if name in listed_block]
+    check("no held item appears in the price list", not held_in_list, str(held_in_list))
+    held_paragraph = prompt.split("NOT ON THE LIST", 1)[1].split("NEVER", 1)[0]
+    priced = re.findall(r"\b(?:Caterpillar C9|Caterpillar 3126|Perkins 1004 and 1006|John Deere RE526588)\b[^,.]*\d{3,4}\s*(?:USD|dollars|\$)", held_paragraph)
+    check("held items carry no price in the prompt", not priced and "$" not in held_paragraph)
+
+    # 2. No booking wording; no booking tool.
+    booking_words = sorted(set(m.lower() for m in BOOKING.findall(prompt + " " + first_message)))
+    check("no booking, reservation or appointment wording", not booking_words, str(booking_words))
+    tool_names = [t["function"]["name"] for t in rendered["tools"] if "function" in t]
+    bad_tools = [n for n in tool_names if BOOKING_TOOL.search(n)]
+    check("no booking tool on the assistant", not bad_tools and not assistant["model"].get("toolIds"), f"tools: {tool_names}")
+
+    # 3. Recording notice and demo sentence.
+    check("recording notice in the prompt and the first message", RECORDING in prompt and RECORDING in first_message)
+    check("demo sentence in the prompt", DEMO_SENTENCE in prompt)
+
+    # 4. No phone numbers or secrets, no leftover placeholders.
+    texts = {"prompt": prompt, "first message": first_message}
+    phones = {k: PHONE.findall(v) for k, v in texts.items() if PHONE.search(v)}
+    check("no phone numbers in the prompt or first message", not phones, str(phones))
+    leaked = [k for k, v in texts.items() if SECRET.search(v) or any(s in v for s in secret_values())]
+    check("no secrets in the prompt or first message", not leaked, str(leaked))
+    check("no unfilled placeholders", not PLACEHOLDER.search(prompt + first_message))
+
+    # 5. The agreed reason format is in the prompt, and a real request fits the field.
+    format_line = REASON_TEMPLATE.format(**{k: f"<{v}>" for k, v in dict(
+        engine="make/model", part="part", number="number", serial="serial", use="use",
+        programming="yes/no/unknown", country="country", whatsapp="yes/no").items()})
+    check("the reason line format is in the prompt, as agreed", format_line in prompt)
+    for label, values in (("realistic", REALISTIC), ("worst-case", WORST_CASE)):
+        reason = unicodedata.normalize("NFKC", REASON_TEMPLATE.format(**values)).strip()
+        check(f"{label} reason line fits the reason field", len(reason) <= limit, f"{len(reason)} of {limit} characters")
+
+    failed = results.count(False)
+    print(f"\n{len(results) - failed}/{len(results)} checks passed")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()
