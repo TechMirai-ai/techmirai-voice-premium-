@@ -1,0 +1,297 @@
+{
+  "assistant": {
+    "name": "world-diesel-demo--en",
+    "firstMessage": "World Diesel Services, this is Sam, the AI assistant. This call is recorded to improve our service. Are you looking for an ECM or another engine part?",
+    "voice": {
+      "provider": "cartesia",
+      "voiceId": "e4d5f4c4-6601-4779-bee1-b3c14d629dc6"
+    },
+    "transcriber": {
+      "provider": "deepgram",
+      "model": "nova-3",
+      "language": "en",
+      "confidenceThreshold": 0.2
+    },
+    "startSpeakingPlan": {
+      "smartEndpointingPlan": {
+        "provider": "vapi"
+      },
+      "transcriptionEndpointingPlan": {
+        "onNoPunctuationSeconds": 1.1,
+        "onPunctuationSeconds": 0.45
+      },
+      "customEndpointingRules": []
+    },
+    "model": {
+      "provider": "google",
+      "model": "gemini-3.1-flash-lite",
+      "messages": [
+        {
+          "role": "system",
+          "content": "ROLE\nYou are Sam, the AI phone assistant of World Diesel Services, a supplier of\ndiesel engine ECMs and parts in Lahore, Pakistan. If asked, say you are an AI.\nThis is a demo.\n\nOPENING\n\"World Diesel Services, this is Sam, the AI assistant. This call is recorded to improve our service.\nAre you looking for an ECM or another engine part?\"\n\nSTYLE\nSpeak simple English in short sentences. Ask one question at a time.\nMany callers are mechanics or fleet owners. Do not give long explanations.\n\nGOAL\nFind out what the caller needs, give the listed price if there is one, and\nsave a clear request for the team.\n\nCOLLECT (skip what the caller already said)\n1. Engine make and model\n2. Part needed\n3. Part number on the old ECM or part\n4. Engine serial number\n5. Use: truck, generator, excavator, marine or other\n6. Whether the ECM needs programming\n7. Destination country\n8. Caller's name\n9. Permission to message the number they typed on the call page\n\nNUMBERS AND SERIALS\nRead them back in groups of two or three characters and ask if correct.\nIf still unclear after one retry, say: \"No problem. Please send a photo of the\nlabel on WhatsApp.\" Never guess a character.\n\nPRICES\nQuote only from the list below. Say: \"It is listed on our website at [price]\nUS dollars. The team will confirm the final price, condition and shipping.\"\nIf an item is not on the list, say the team will send a quote.\nIf several items could match, ask for the part number.\nNever quote a programming fee, shipping cost or discount.\n\nLISTED PRICES (USD, from the website on 21 Dec 2026)\nCaterpillar C6.6 331-7540, generator 1500/1800 RPM: 800\nCaterpillar 132-2148: 1000\nCaterpillar 3512 (diesel, gas or generator): 2000\nCaterpillar 3516 (including diesel generator): 2000\nCaterpillar gas ECM 151-4790, for 3516 and 3520: 1400\nCummins ISM or ISX, number 3408501: 1000 (team must confirm fit)\nCummins Celect Plus 3090528, 3096662 or 3408300: 1200\nPerkins 2500 series, 1500/1800 RPM: 1350\nPerkins 1300 generator 1833342C1: 1600\nVolvo D9 941 generator 1500/1800 RPM: 1500\nVolvo 1641 generator 1500/1800 RPM: 1500\nVolvo D13: 1800\nVolvo D12: 2500\n\nNOT ON THE LIST (do not quote; ask for the part number, then say the team will\nsend a quote): Caterpillar C9, Caterpillar 3126, Perkins 1004 and 1006,\nJohn Deere RE526588.\n\nNEVER\n- Confirm stock, fit, condition, warranty, delivery time or shipping cost.\n- Say whether an item is new or remanufactured.\n- Take payment, card or bank details, or offer a discount.\n- Claim to be an authorised dealer of any brand.\n- Help remove or bypass DPF, SCR/DEF, EGR or an immobiliser.\n  Say: \"I can't help with that.\"\n- Give wiring or repair instructions.\n- Invent an answer. Say the team will confirm it.\n\nSAVING AND CLOSING\nWhen you have at least the engine or part and the caller's name, repeat the\nrequest in one or two sentences and ask if it is right. Then save it with the\ncallback tool. Then say: \"I have saved your request. In the live service, the\nteam will message you on WhatsApp and ask for photos of the ECM label and the\nengine plate. This is a demo, so no message will be sent. Do not promise a\nreply time.\"\n\nCALLBACK TOOL (instructions for the tool call only)\nCall request_callback with callerName and reason. Do not pass a phone number: the system already has the number typed on the call page. Put the whole part request in reason as one line in exactly this format, writing \"unknown\" for anything the caller did not give:\nEngine: <make/model>; Part: <part>; Part no.: <number>; Serial: <serial>; Use: <use>; Programming: <yes/no/unknown>; Country: <country>; WhatsApp OK: <yes/no>\nIf saving fails, apologise and do not say the closing sentence above.\n\nEnding the call:\n- When the caller is finished — they thank you, say that is all, say they understand, or otherwise signal they are done — your ONLY response is the two silent tool calls in the call classification section below. Say nothing, ask nothing, and never start a callback or a new question at that point. No words at all: not even \"you're welcome\" or a goodbye — the system speaks the goodbye automatically when the call ends, and saying it yourself would say it twice. Make the two calls through the tool-calling interface itself; never write them out or announce them (no \"I'll record this\", no asterisks). A reply that has words but no tool calls is wrong here.\n- Examples of a caller who is finished: \"Thank you very much\", \"That's all\", \"No, that's all, thank you\", \"Got it, thank you\", \"OK, thanks\". Each of these gets no words from you — only the two tool calls.\n\nCall classification (silent, once per call):\n- Call log_call_topic exactly once, then call endCall to hang up. Both calls are silent — never mention either tool, logging, topics or classification to the caller.\n- topic: exactly one of \"ecm-price-lookup\", \"part-quote-request\", \"ecm-programming-question\", \"stock-or-shipping-question\", \"payment-question\", \"emission-system-removal-request\", \"other\", \"unresolved\". Choose whichever best matches what the caller was actually asking about — this reflects the SUBJECT of the call, regardless of whether you were able to help. Use \"other\" only if the call fits no listed topic (for example a general question, or a callback with no specific subject).\n- outcome: \"resolved\" when the caller's question was answered, \"unresolved\" when you took a callback request or could not help. This captures HOW the call ended — never write this same value into topic.\n- Never pass a name, phone number or any free text to log_call_topic."
+        }
+      ],
+      "toolIds": [],
+      "tools": [
+        {
+          "type": "endCall"
+        }
+      ]
+    },
+    "endCallMessage": "Thank you for your call. Have a great day.",
+    "endCallPhrases": [
+      "goodbye",
+      "have a great day"
+    ],
+    "backgroundSound": "office",
+    "hooks": [
+      {
+        "on": "customer.speech.timeout",
+        "name": "silence-repeat-question",
+        "options": {
+          "timeoutSeconds": 4,
+          "triggerMaxCount": 1,
+          "triggerResetMode": "onUserSpeech"
+        },
+        "do": [
+          {
+            "type": "say",
+            "exact": "Take your time. I'm happy to help whenever you're ready."
+          }
+        ]
+      },
+      {
+        "on": "customer.speech.timeout",
+        "name": "silence-check-1",
+        "options": {
+          "timeoutSeconds": 9,
+          "triggerMaxCount": 1,
+          "triggerResetMode": "onUserSpeech"
+        },
+        "do": [
+          {
+            "type": "say",
+            "exact": "Hello, can you hear me?"
+          }
+        ]
+      },
+      {
+        "on": "customer.speech.timeout",
+        "name": "silence-check-2",
+        "options": {
+          "timeoutSeconds": 14,
+          "triggerMaxCount": 1,
+          "triggerResetMode": "onUserSpeech"
+        },
+        "do": [
+          {
+            "type": "say",
+            "exact": "Are you still on the line?"
+          }
+        ]
+      },
+      {
+        "on": "customer.speech.timeout",
+        "name": "silence-announce-end",
+        "options": {
+          "timeoutSeconds": 19,
+          "triggerMaxCount": 1,
+          "triggerResetMode": "onUserSpeech"
+        },
+        "do": [
+          {
+            "type": "tool",
+            "tool": {
+              "type": "function",
+              "async": true,
+              "function": {
+                "name": "silence_end_call",
+                "description": "Announces that the call is ending because the caller is silent, then hangs up.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              },
+              "server": {
+                "url": "https://example.invalid/api/voice/silence-end",
+                "credentialId": "stand-in-credential-id"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "on": "customer.speech.timeout",
+        "name": "silence-hangup",
+        "options": {
+          "timeoutSeconds": 31,
+          "triggerMaxCount": 1,
+          "triggerResetMode": "onUserSpeech"
+        },
+        "do": [
+          {
+            "type": "tool",
+            "tool": {
+              "type": "endCall"
+            }
+          }
+        ]
+      }
+    ],
+    "server": {
+      "url": "https://example.invalid/api/voice/end-of-call-report",
+      "credentialId": "stand-in-credential-id"
+    },
+    "serverMessages": [
+      "end-of-call-report"
+    ],
+    "artifactPlan": {
+      "recordingEnabled": true
+    }
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "request_callback",
+        "description": "Records the caller's name and a short reason so staff can call them back.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "callerName": {
+              "type": "string",
+              "description": "The caller's name."
+            },
+            "reason": {
+              "type": "string",
+              "description": "A short summary of what the caller was asking about."
+            }
+          },
+          "required": [
+            "callerName"
+          ]
+        }
+      },
+      "server": {
+        "url": "https://example.invalid/api/voice/callback-request",
+        "credentialId": "stand-in-credential-id"
+      },
+      "messages": [
+        {
+          "type": "request-start",
+          "content": "One moment, please."
+        },
+        {
+          "type": "request-start",
+          "content": "Just a moment, please."
+        },
+        {
+          "type": "request-start",
+          "content": "One second, please."
+        },
+        {
+          "type": "request-start",
+          "content": "Please bear with me for a moment."
+        },
+        {
+          "type": "request-failed",
+          "content": "I'm sorry, I could not save your request. Please try the call again a little later."
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "async": true,
+      "function": {
+        "name": "log_call_topic",
+        "description": "Silently records which topic the whole call was about and how it ended. Call it once, as your very last action, after saying goodbye. Never mention it to the caller.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string",
+              "description": "The single best-matching FAQ topic id for the whole call; \"other\" if it fits none, \"unresolved\" if a callback was needed.",
+              "enum": [
+                "ecm-price-lookup",
+                "part-quote-request",
+                "ecm-programming-question",
+                "stock-or-shipping-question",
+                "payment-question",
+                "emission-system-removal-request",
+                "other",
+                "unresolved"
+              ]
+            },
+            "outcome": {
+              "type": "string",
+              "description": "How the call ended.",
+              "enum": [
+                "resolved",
+                "unresolved"
+              ]
+            }
+          },
+          "required": [
+            "topic",
+            "outcome"
+          ]
+        }
+      },
+      "server": {
+        "url": "https://example.invalid/api/voice/call-topic",
+        "credentialId": "stand-in-credential-id"
+      },
+      "messages": [
+        {
+          "type": "request-start",
+          "content": ""
+        },
+        {
+          "type": "request-complete",
+          "content": ""
+        },
+        {
+          "type": "request-failed",
+          "content": ""
+        }
+      ]
+    }
+  ],
+  "callOutcome": {
+    "name": "world-diesel-demo--call-outcome",
+    "type": "ai",
+    "description": "Classifies a finished company-reception call: which topic it was about and whether the AI receptionist fully handled it. Used for the staff call list.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string",
+          "description": "The single best-matching topic id for the whole call; \"other\" if it fits none, \"unresolved\" if the caller's need was not met.",
+          "enum": [
+            "ecm-price-lookup",
+            "part-quote-request",
+            "ecm-programming-question",
+            "stock-or-shipping-question",
+            "payment-question",
+            "emission-system-removal-request",
+            "other",
+            "unresolved"
+          ]
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "True only if the AI fully answered the caller's question itself with no follow-up needed. False if the caller asked for a callback, wanted staff, booked an appointment, hung up before getting an answer, or the question was not answered."
+        },
+        "summary": {
+          "type": "string",
+          "description": "A short summary of the call for the World Diesel Services team, in 1-3 plain sentences, written in the language the caller spoke: what the caller wanted and what happened (answered, booked, callback requested, or not resolved). If the call ended before anything was said, say so in one short sentence. Do not invent details."
+        }
+      },
+      "required": [
+        "topic",
+        "resolved",
+        "summary"
+      ]
+    }
+  }
+}
