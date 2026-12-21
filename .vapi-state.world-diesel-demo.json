@@ -1,0 +1,13 @@
+{
+  "tools": {
+    "world-diesel-demo--en--request-callback": "3eed425d-1b6c-4809-8c93-6e34f3bf2bf1",
+    "world-diesel-demo--en--log-call-topic": "269ff76d-f0b8-4eb8-92b7-29f88671568c"
+  },
+  "assistants": {
+    "world-diesel-demo--en": "f8022645-e800-4846-9f7b-105bc0fc4e7b"
+  },
+  "squads": {},
+  "structuredOutputs": {
+    "world-diesel-demo--call-outcome": "5638be6e-a265-443e-a63f-67b603f4ee5a"
+  }
+}
